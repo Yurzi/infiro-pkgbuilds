@@ -1,7 +1,7 @@
 # Maintainer: Yurzi <yurzi@foxmail.com>
 
 pkgname=grok-build
-pkgver=1.0.97
+pkgver=1.0.98
 pkgrel=1
 pkgdesc="SpaceXAI's terminal-based AI coding agent"
 arch=('x86_64')
@@ -43,7 +43,7 @@ source=(
   "xai-grok-tools-THIRD_PARTY_NOTICES-${_upstream_commit}.md::https://raw.githubusercontent.com/xai-org/grok-build/${_upstream_commit}/crates/codegen/xai-grok-tools/THIRD_PARTY_NOTICES.md"
   'grok.sh'
 )
-sha256sums=('4f6acc1a3e97e858935ab177cf2b9038ec3e35e4853ce6dd6f382080557c1a8d'
+sha256sums=('0d2cebf2192c18cdf2e21966122f81b8ff5dcc6b4e7c1dcfc96213ad6632d57b'
             '116f7778b9802e569b7fa3a532b17bd80eb13c67837def01eed093d4ea472f28'
             'dcbdd42b8fe45aa28f67a7b9e82d9feadec2b958c050158aeaac460eba651d07'
             '73aafdd2cb8c153f041fd202d2930745372ed1154681197283a2ab5c789532d3'
