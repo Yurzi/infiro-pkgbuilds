@@ -2,8 +2,8 @@
 
 pkgname=antigravity
 pkgver=2.38.0
-_build=6251994718011392
-pkgrel=1
+_build=4725664708952064
+pkgrel=2
 pkgdesc='Multi-agent orchestration platform by Google'
 arch=('x86_64')
 url='https://antigravity.google/product/antigravity-2'
@@ -40,7 +40,7 @@ source=(
   'antigravity.desktop'
   'antigravity.png'
 )
-sha256sums=('09d3d563c25432fc64ab512514858abeb43c0b0535070e0ff16e72da07abc5c9'
+sha256sums=('7e4ab69b1e5074faf438ec66916bc5a1ece3405447fe1d3815b20ebdee4fe07b'
             '0487541fc5345847f1967842f7e7ff57c91ce70293f17c81495d0bf3476e35a8'
             'b27f0e4a6f14f491ba31bb24533a1f43c677362b12a0744a53fdd09d7c785317')
 
