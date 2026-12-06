@@ -1,7 +1,7 @@
 # Maintainer: Yurzi <yurzi@foxmail.com>
 
 pkgname='tencentcloud-cli'
-pkgver=3.1.210.1
+pkgver=3.1.215.1
 pkgrel=1
 pkgdesc='Tencent Cloud API 3.0 Command Line Interface'
 url='https://github.com/TencentCloud/tencentcloud-cli'
@@ -16,7 +16,7 @@ conflicts=('tencentcloud-cli-intl-en')
 source=(
 	"${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz"
 )
-sha256sums=('2b204100dfe401e3dbe9de9cdab516b673fb8a2d8332a42d8cf5dbe9686b7326')
+sha256sums=('11dafb61d60640f29cd6f5d493ffe26bbd6df7140fb926a567390f5663d66570')
 
 build() {
 	cd "${pkgname}-${pkgver}"
