@@ -1,27 +1,19 @@
 # Maintainer: Yurzi <yurzi@foxmail.com>
 
 pkgname=grok-build
-pkgver=1.0.106
+pkgver=2.0.15
 pkgrel=1
 pkgdesc="SpaceXAI's terminal-based AI coding agent"
 arch=('x86_64')
 url='https://x.ai/cli'
 license=(
+  'LicenseRef-Grok-Build'
+  'MIT'
   'Apache-2.0'
-  '0BSD'
   'BSD-2-Clause'
   'BSD-3-Clause'
-  'BSL-1.0'
-  'CC0-1.0'
-  'CDLA-Permissive-2.0'
   'ISC'
-  'LicenseRef-GPL-2.0-only-with-linking-exception'
-  'MIT'
-  'MIT-0'
-  'MPL-2.0'
-  'Unicode-3.0'
   'Unicode-DFS-2016'
-  'Zlib'
 )
 makedepends=('zstd')
 optdepends=(
@@ -31,47 +23,79 @@ optdepends=(
 provides=("grok=${pkgver}")
 conflicts=('grok' 'grok-build-git')
 options=('!strip' '!debug')
-# Stable-channel builds are published as static binaries and are not tagged in
-# xai-org/grok-build; that tree lags the channel. License notices come from the
-# latest published source commit.
-_upstream_commit=2bdd1d6a6369de0e8c68132ea4539e9abd9e14a8
+# Unified 2.x builds are static binaries named agent-host. The legacy 1.x
+# objects (x.ai/cli/grok-*) are a different channel. The .sha256 file is the
+# digest of the decompressed ELF. The same objects are mirrored at
+# https://storage.googleapis.com/grok-build-public-artifacts/cli/unified/
 source=(
-  "grok-${pkgver}-linux-x86_64.zst::https://x.ai/cli/grok-${pkgver}-linux-x86_64.zst"
-  "LICENSE-${_upstream_commit}::https://raw.githubusercontent.com/xai-org/grok-build/${_upstream_commit}/LICENSE"
-  "THIRD-PARTY-NOTICES-${_upstream_commit}::https://raw.githubusercontent.com/xai-org/grok-build/${_upstream_commit}/THIRD-PARTY-NOTICES"
-  "third_party-NOTICE-${_upstream_commit}::https://raw.githubusercontent.com/xai-org/grok-build/${_upstream_commit}/third_party/NOTICE"
-  "xai-grok-tools-THIRD_PARTY_NOTICES-${_upstream_commit}.md::https://raw.githubusercontent.com/xai-org/grok-build/${_upstream_commit}/crates/codegen/xai-grok-tools/THIRD_PARTY_NOTICES.md"
+  "agent-host-${pkgver}-linux-x86_64.zst::https://x.ai/cli/unified/agent-host-${pkgver}-linux-x86_64.zst"
+  "agent-host-${pkgver}-linux-x86_64.sha256::https://x.ai/cli/unified/agent-host-${pkgver}-linux-x86_64.sha256"
   'grok.sh'
+  'LicenseRef-Grok-Build'
 )
-sha256sums=('bc501f5c1ee8df2826853af7591d035bfaa6d44f292b7d229f7d1ca16b6f9ad9'
-            '116f7778b9802e569b7fa3a532b17bd80eb13c67837def01eed093d4ea472f28'
-            'dcbdd42b8fe45aa28f67a7b9e82d9feadec2b958c050158aeaac460eba651d07'
-            '73aafdd2cb8c153f041fd202d2930745372ed1154681197283a2ab5c789532d3'
-            'e8785a6098a7ee780cd2db35745b8e53061cfb1b6da19147a308579466ea4e50'
-            'a502ebf7191b6c8b7c097e281bc548881f5a11bc476857facf6a88307a64aa93')
+sha256sums=('7faa3e5bd65eaa4305688e89b3e9cec70fa02bb13e67fae187207883494ff619'
+            '9f3db5239dad948a4ac1b0af7c8d8bd8a5b9f91bfd9224e5029b0cb1bbbe262f'
+            '8b31822aadc1127b2ee23996075cde23fba5f5310e7f21d3950e407d35402db7'
+            '537603554cdac44bd98d8d4cb2eed56e3ae9de39b8b65af4c427fd7b5f398f81')
+
+prepare() {
+  sha256sum -c "agent-host-${pkgver}-linux-x86_64.sha256"
+  chmod 755 "agent-host-${pkgver}-linux-x86_64"
+
+  local got
+  got=$(
+    HOME="${srcdir}/.prepare-home" \
+    GROK_DISABLE_AUTOUPDATER=1 \
+      "./agent-host-${pkgver}-linux-x86_64" --version </dev/null |
+      awk 'NR==1 { print $2 }'
+  )
+  if [[ "$got" != "$pkgver" ]]; then
+    printf 'binary reports %s, expected %s\n' "$got" "$pkgver" >&2
+    return 1
+  fi
+}
 
 package() {
-  install -Dm755 "grok-${pkgver}-linux-x86_64" "${pkgdir}/usr/lib/${pkgname}/grok"
+  local bin="agent-host-${pkgver}-linux-x86_64"
+  install -Dm755 "$bin" "${pkgdir}/usr/lib/${pkgname}/grok"
   install -Dm755 grok.sh "${pkgdir}/usr/bin/grok"
 
-  local bin="${pkgdir}/usr/lib/${pkgname}/grok"
+  local installed="${pkgdir}/usr/lib/${pkgname}/grok"
   mkdir -p "${srcdir}/home"
   HOME="${srcdir}/home" GROK_DISABLE_AUTOUPDATER=1 \
-    "$bin" completions bash | install -Dm644 /dev/stdin \
+    "$installed" completions bash | install -Dm644 /dev/stdin \
     "${pkgdir}/usr/share/bash-completion/completions/grok"
   HOME="${srcdir}/home" GROK_DISABLE_AUTOUPDATER=1 \
-    "$bin" completions zsh | install -Dm644 /dev/stdin \
+    "$installed" completions zsh | install -Dm644 /dev/stdin \
     "${pkgdir}/usr/share/zsh/site-functions/_grok"
   HOME="${srcdir}/home" GROK_DISABLE_AUTOUPDATER=1 \
-    "$bin" completions fish | install -Dm644 /dev/stdin \
+    "$installed" completions fish | install -Dm644 /dev/stdin \
     "${pkgdir}/usr/share/fish/vendor_completions.d/grok.fish"
 
-  install -Dm644 "LICENSE-${_upstream_commit}" \
-    "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
-  install -Dm644 "THIRD-PARTY-NOTICES-${_upstream_commit}" \
-    "${pkgdir}/usr/share/licenses/${pkgname}/THIRD-PARTY-NOTICES"
-  install -Dm644 "third_party-NOTICE-${_upstream_commit}" \
-    "${pkgdir}/usr/share/licenses/${pkgname}/third_party-NOTICE"
-  install -Dm644 "xai-grok-tools-THIRD_PARTY_NOTICES-${_upstream_commit}.md" \
-    "${pkgdir}/usr/share/licenses/${pkgname}/xai-grok-tools-THIRD_PARTY_NOTICES.md"
+  # The runtime unpacks into the invoking user's ~/.grok. Copy only the
+  # license notices it embeds; do not ship the unpacked runtime.
+  HOME="${srcdir}/home" GROK_DISABLE_AUTOUPDATER=1 \
+    "$installed" local-admission unpack >/dev/null
+
+  local runtime licensedir rel count=0
+  runtime=$(find "${srcdir}/home/.grok/runtime" -mindepth 1 -maxdepth 1 -type d -print -quit)
+  if [[ -z "$runtime" || ! -d "$runtime" ]]; then
+    printf 'embedded runtime did not unpack\n' >&2
+    return 1
+  fi
+  licensedir="${pkgdir}/usr/share/licenses/${pkgname}"
+  while IFS= read -r -d '' license_file; do
+    rel="${license_file#"${runtime}/"}"
+    install -Dm644 "$license_file" "${licensedir}/runtime/${rel}"
+    count=$((count + 1))
+  done < <(find "$runtime" -type f \
+    \( -iname 'LICENSE' -o -iname 'LICENSE.*' -o -iname '*.LICENSE.txt' \) \
+    -print0)
+  if (( count == 0 )); then
+    printf 'no third-party license files in the embedded runtime\n' >&2
+    return 1
+  fi
+
+  install -Dm644 LicenseRef-Grok-Build \
+    "${licensedir}/LicenseRef-Grok-Build"
 }

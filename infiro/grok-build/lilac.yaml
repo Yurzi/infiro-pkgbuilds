@@ -11,5 +11,5 @@ post_build_script: |
 
 update_on:
   - source: regex
-    url: https://x.ai/cli/stable
+    url: https://x.ai/cli/unified/latest
     regex: '^([0-9]+\.[0-9]+\.[0-9]+)$'

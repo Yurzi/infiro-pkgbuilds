@@ -1,0 +1,22 @@
+Grok Build unified CLI
+
+This package redistributes the official Grok Build 2.x binary published by
+SpaceXAI:
+
+  https://x.ai/cli/unified/agent-host-<version>-linux-x86_64
+
+Upstream does not ship a separate first-party license file with that
+artifact. Use of the Grok service is covered by SpaceXAI's terms:
+
+  https://x.ai/legal/terms-of-service
+
+The public source tree at https://github.com/xai-org/grok-build is licensed
+under the Apache License, Version 2.0. That tree does not contain this
+unified build. The binary embeds Anysphere's private agent runtime
+(@anysphere/agent-cli-runtime).
+
+Third-party notices extracted from that embedded runtime are installed
+under runtime/.
+
+This package is an unofficial redistribution and is not affiliated with,
+authorized by, or endorsed by SpaceXAI or Anysphere.
