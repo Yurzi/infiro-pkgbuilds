@@ -79,7 +79,7 @@ source_x86_64=(
 )
 noextract=("chatgpt_${pkgver}_amd64.deb")
 sha256sums=('SKIP'
-            'f1e8cec5e270794d916e758b23021b31e391ba29ae9f7329c636de2f4014c009'
+            '032ac50cd58891a276fa9da5f0e427985d2543f89147cbc6e36a962a9f269e14'
             '316a967ffd7cd15a5d717c6c151dea6a357eb4300b1cebc7ccde9611d51ced6c')
 sha256sums_x86_64=('96e9fe1a07d7d818fba7fd01645a5ff8ec4a9bc717cb72028cdf586d98ffa731')
 
