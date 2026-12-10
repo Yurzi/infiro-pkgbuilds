@@ -1,8 +1,8 @@
 # Maintainer: Yurzi <yurzi@foxmail.com>
 
 pkgname=codex-desktop
-pkgver=26.1123.101703
-_commit=9d701dc6e26545de0395300a27ddaff3587bf8e3
+pkgver=26.1204.51411
+_commit=5658002166b038911181069fbd96a942cd6320c6
 pkgrel=1
 pkgdesc="Community Linux distribution of OpenAI's ChatGPT and Codex desktop app"
 arch=('x86_64')
@@ -81,7 +81,7 @@ noextract=("chatgpt_${pkgver}_amd64.deb")
 sha256sums=('SKIP'
             '032ac50cd58891a276fa9da5f0e427985d2543f89147cbc6e36a962a9f269e14'
             '316a967ffd7cd15a5d717c6c151dea6a357eb4300b1cebc7ccde9611d51ced6c')
-sha256sums_x86_64=('96e9fe1a07d7d818fba7fd01645a5ff8ec4a9bc717cb72028cdf586d98ffa731')
+sha256sums_x86_64=('cdff488cc528d4ddcf74356d5a809ddd139e8e8d8b7f4cce3e309a439c553871')
 
 prepare() {
   cd "${srcdir}/${pkgname}"
