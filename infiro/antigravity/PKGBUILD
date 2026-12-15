@@ -1,8 +1,8 @@
 # Maintainer: Yurzi <yurzi@foxmail.com>
 
 pkgname=antigravity
-pkgver=2.40.1
-_build=4785096906113024
+pkgver=2.41.0
+_build=4809739280973824
 pkgrel=1
 pkgdesc='Multi-agent orchestration platform by Google'
 arch=('x86_64')
@@ -40,7 +40,7 @@ source=(
   'antigravity.desktop'
   'antigravity.png'
 )
-sha256sums=('a899b95a454edb10382a2914cbe57767b2d97aa4232e7c8ad9d9dfcb995e3dcc'
+sha256sums=('3dd223202cb07dc4ec6ae52fb0e3c4f63d52e6d34e0de28cfcbda8f86f053d5a'
             '0487541fc5345847f1967842f7e7ff57c91ce70293f17c81495d0bf3476e35a8'
             'b27f0e4a6f14f491ba31bb24533a1f43c677362b12a0744a53fdd09d7c785317')
 
