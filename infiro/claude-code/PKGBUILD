@@ -1,7 +1,7 @@
 # Maintainer: Yurzi <yurzi@foxmail.com>
 
 pkgname=claude-code
-pkgver=2.1.351
+pkgver=2.1.352
 pkgrel=1
 pkgdesc='An agentic coding tool that lives in your terminal'
 arch=('x86_64')
@@ -35,7 +35,7 @@ source_x86_64=(
 )
 sha256sums=('SKIP'
             '07c0ce45849dd3c89dc61d688356130f120d8025000eae055a29df4f6b06bffb')
-sha256sums_x86_64=('cfd667c3c11e5d8678bc2230a69553bd3941332fb163b201dca7187584440850')
+sha256sums_x86_64=('8bc94a846d365351c589c3e249b3c15de0f4fa7b17e32b903ad137d9cfdfa2fa')
 
 package() {
   install -Dm755 "claude-${pkgver}-x86_64" "${pkgdir}/opt/claude-code/bin/claude"
