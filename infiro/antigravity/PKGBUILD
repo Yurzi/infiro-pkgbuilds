@@ -3,7 +3,7 @@
 pkgname=antigravity
 pkgver=2.42.0
 _build=6194469217894400
-pkgrel=1
+pkgrel=2
 pkgdesc='Multi-agent orchestration platform by Google'
 arch=('x86_64')
 url='https://antigravity.google/product/antigravity-2'
@@ -48,8 +48,13 @@ package() {
   install -d "${pkgdir}/opt"
   cp -dr --no-preserve=ownership Antigravity-x64 "${pkgdir}/opt/Antigravity"
 
+  local executable=/opt/Antigravity/antigravity-app
+  if [[ ! -x "${pkgdir}${executable}" ]]; then
+    printf 'Missing or non-executable file: %s\n' "${executable}" >&2
+    return 1
+  fi
   install -d "${pkgdir}/usr/bin"
-  ln -s /opt/Antigravity/antigravity "${pkgdir}/usr/bin/${pkgname}"
+  ln -s "${executable}" "${pkgdir}/usr/bin/${pkgname}"
 
   install -d "${pkgdir}/usr/share/licenses/${pkgname}"
   ln -s /opt/Antigravity/LICENSE.electron.txt -t "${pkgdir}/usr/share/licenses/${pkgname}"
