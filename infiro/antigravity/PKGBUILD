@@ -3,7 +3,7 @@
 pkgname=antigravity
 pkgver=2.42.0
 _build=6194469217894400
-pkgrel=2
+pkgrel=3
 pkgdesc='Multi-agent orchestration platform by Google'
 arch=('x86_64')
 url='https://antigravity.google/product/antigravity-2'
