@@ -1,7 +1,7 @@
 # Maintainer: Yurzi <yurzi@foxmail.com>
 
 pkgname=grok-build
-pkgver=2.0.21
+pkgver=2.0.25
 pkgrel=1
 pkgdesc="SpaceXAI's terminal-based AI coding agent"
 arch=('x86_64')
@@ -33,8 +33,8 @@ source=(
   'grok.sh'
   'LicenseRef-Grok-Build'
 )
-sha256sums=('7ab589912868a1dbcacfbd44a9be76438171d6a8bdba4c8bd9e2f4352db595ba'
-            '54f7edeb671e376e8773711565ae2ae0807beaa7f9e6ac25307cda2ca49b5da1'
+sha256sums=('c5f054dd3010f244443a85b5638295385ea873b24fe53cab0247bb0fd6665f9f'
+            '2002df4f8dcf383d107e91587014e39040538dd759047c52c67a344f23046e64'
             '8b31822aadc1127b2ee23996075cde23fba5f5310e7f21d3950e407d35402db7'
             '537603554cdac44bd98d8d4cb2eed56e3ae9de39b8b65af4c427fd7b5f398f81')
 
