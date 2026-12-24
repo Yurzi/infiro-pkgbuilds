@@ -1,8 +1,8 @@
 # Maintainer: Yurzi <yurzi@foxmail.com>
 
 pkgname=antigravity-cli
-pkgver=1.6.3
-_build=6436761342181376
+pkgver=1.6.4
+_build=4620199824064512
 pkgrel=1
 pkgdesc="Google's agentic development platform (CLI companion)"
 arch=('x86_64')
@@ -20,7 +20,7 @@ source=(
   "${pkgname}-${pkgver}-${_build}.tar.gz::https://storage.googleapis.com/antigravity-public/antigravity-cli/${pkgver}-${_build}/linux-x64/cli_linux_x64.tar.gz"
   'LICENSE'
 )
-sha256sums=('1896de6a1430d1d3d2441dacba76750fa1c525186acb7bdba4fd1a17d727417d'
+sha256sums=('67034c90fbd89a50bf474a1031c2aef8a4af9233ee9bab085a103636cd417ff0'
             '5528a506da2da62d849c1e84a7fa2bac10601a9e58961a7596a3068ed212a4ca')
 
 package() {
