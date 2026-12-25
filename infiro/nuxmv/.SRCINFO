@@ -1,12 +1,15 @@
 pkgbase = nuxmv
 	pkgdesc = A new symbolic model checker for the analysis of synchronous finite-state and infinite-state systems
-	pkgver = 2.1.0
-	pkgrel = 1
+	pkgver = 2.2.0
+	pkgrel = 2
 	url = http://nuxmv.fbk.eu/index.html
 	arch = x86_64
-	license = custom
+	license = LicenseRef-custom
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
 	optdepends = python: for scripts in /usr/share/nuxmv/contrib/
-	source = http://nuxmv.fbk.eu/downloads/nuXmv-2.1.0-linux64.tar.xz
-	sha256sums = c7dfec43749bcb230c857efe81099b95d868b94efd9f81bccebe542a306a7c83
+	source = https://nuxmv.fbk.eu/downloads/2.2.0/nuXmv-2.2.0-linux64.tar.xz
+	sha256sums = a495d6de6bb8c95dc9c5ad3368833a897ac2f14841c18624f0e10cbdf28da259
 
 pkgname = nuxmv
