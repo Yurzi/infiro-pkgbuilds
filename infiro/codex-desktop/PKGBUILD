@@ -3,7 +3,7 @@
 pkgname=codex-desktop
 pkgver=26.1218.51550
 _commit=c5f581ef6efcf090f68316aeab46fddf14c4709e
-pkgrel=1
+pkgrel=2
 pkgdesc="Community Linux distribution of OpenAI's ChatGPT and Codex desktop app"
 arch=('x86_64')
 url='https://github.com/ilysenko/codex-desktop-linux'
