@@ -13,7 +13,7 @@ makedepends=()
 optdepends=('python: for scripts in /usr/share/nuxmv/contrib/')
 _archive=${_pkgname}-${pkgver}-linux64
 source=("https://nuxmv.fbk.eu/downloads/${pkgver}/${_archive}.tar.xz")
-sha256sums=('a495d6de6bb8c95dc9c5ad3368833a897ac2f14841c18624f0e10cbdf28da259')
+sha256sums=('d31709895ae2d7737e1e3c59eec9442c76527d2273380eaff6f3aea8cce9f946')
 
 # Upstream ships a relocatable tree under usr/local/ that bundles its own
 # shared libraries (libicu70, libedit.so.2, libxml2.so.2, libnuxmv.so, ...).
@@ -29,7 +29,7 @@ package() {
 
   # bundled runtime libraries (drop the glibc core, use the system one)
   install -d "$pkgdir/$_libdir"
-  for _lib in "$_prefix"/lib/x86_64-linux-gnu/*; do
+  for _lib in "$_prefix"/lib/x86_64-linux-gnu/lib*.so*; do
     case "${_lib##*/}" in
       libc.so.6|libm.so.6) continue ;;
     esac

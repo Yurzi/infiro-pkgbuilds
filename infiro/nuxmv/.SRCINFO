@@ -10,6 +10,6 @@ pkgbase = nuxmv
 	depends = libstdc++
 	optdepends = python: for scripts in /usr/share/nuxmv/contrib/
 	source = https://nuxmv.fbk.eu/downloads/2.2.0/nuXmv-2.2.0-linux64.tar.xz
-	sha256sums = a495d6de6bb8c95dc9c5ad3368833a897ac2f14841c18624f0e10cbdf28da259
+	sha256sums = d31709895ae2d7737e1e3c59eec9442c76527d2273380eaff6f3aea8cce9f946
 
 pkgname = nuxmv
