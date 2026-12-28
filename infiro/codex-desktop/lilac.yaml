@@ -21,17 +21,13 @@ pre_build_script: |
   cur_ver = cur_ver_m.group(1).strip()
   target_ver = _G.newver or cur_ver
 
-  if cur_ver == target_ver:
-      # Initial build or manual pkgrel/_commit rebuild on the same deb version:
-      # preserve the pinned _commit in PKGBUILD.
-      commit = cur_commit_m.group(1)
-  else:
-      out = subprocess.check_output(
-          ['git', 'ls-remote', repo_url, 'refs/heads/main'],
-          text=True,
-          timeout=30,
-      )
-      commit = out.split()[0]
+  # Track upstream main for both official version bumps and same-version rebuilds.
+  out = subprocess.check_output(
+      ['git', 'ls-remote', repo_url, 'refs/heads/main'],
+      text=True,
+      timeout=30,
+  )
+  commit = out.split()[0]
 
   manifest_url = f'{raw_base}/{commit}/nix/upstream-linux-packages.json'
   with urllib.request.urlopen(manifest_url, timeout=30) as r:
@@ -69,3 +65,7 @@ update_on:
   - source: regex
     url: https://raw.githubusercontent.com/ilysenko/codex-desktop-linux/main/nix/upstream-linux-packages.json
     regex: '"version":\s*"([^"]+)"'
+  - source: git
+    git: https://github.com/ilysenko/codex-desktop-linux.git
+    branch: main
+    use_commit: true
