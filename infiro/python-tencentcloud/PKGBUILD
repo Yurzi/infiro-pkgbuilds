@@ -1,8 +1,8 @@
 # Maintainer: Yurzi <yurzi@foxmail.com>
 
 pkgname='python-tencentcloud'
-pkgver=3.1.230
-pkgrel=2
+pkgver=3.1.235
+pkgrel=1
 pkgdesc='Tencent Cloud API 3.0 SDK for Python'
 url='https://github.com/TencentCloud/tencentcloud-sdk-python'
 
@@ -14,7 +14,7 @@ conflicts=(tencentcloud-sdk-python)
 source=(
   "tencentcloud-sdk-python-${pkgver}.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz"
 )
-sha256sums=('592c89879bd737295ca16338ef9f022f5de426a7495a398db22dbbc9fd1db8aa')
+sha256sums=('f5b14489d7c8d84cf3f1e7b14be0244cc08a78ac1e58341bee5d7e37fe6cf36b')
 
 build() {
   cd "tencentcloud-sdk-python-${pkgver}"
