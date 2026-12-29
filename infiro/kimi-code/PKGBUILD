@@ -3,7 +3,7 @@
 pkgname=kimi-code
 _pkgname=@moonshot-ai/kimi-code
 pkgver=2.11.1
-pkgrel=1
+pkgrel=2
 pkgdesc='Moonshot AI coding agent that runs in your terminal'
 arch=('x86_64')
 url='https://github.com/MoonshotAI/kimi-code'
