@@ -1,0 +1,77 @@
+# Maintainer: Yurzi <yurzi@foxmail.com>
+
+pkgname=kimi-code
+_pkgname=@moonshot-ai/kimi-code
+pkgver=2.11.1
+pkgrel=1
+pkgdesc='Moonshot AI coding agent that runs in your terminal'
+arch=('x86_64')
+url='https://github.com/MoonshotAI/kimi-code'
+license=('MIT')
+depends=(
+  'glibc'
+  'libgcc'
+  'libxcb'
+  'nodejs'
+  'ripgrep'
+)
+makedepends=(
+  'jq'
+  'npm'
+)
+optdepends=(
+  'fd: fast file discovery'
+  'git: repository context and version control operations'
+  'wl-clipboard: clipboard support on Wayland'
+  'xclip: clipboard support on X11'
+  'xdg-utils: open browser during OAuth authentication'
+  'xsel: clipboard support on X11 (alternative to xclip)'
+)
+conflicts=(
+  'kimi-cli'
+  'kimi-cli-bin'
+  'kimi-code-bin'
+  'kimi-code-git'
+)
+# Upstream ships prebuilt native N-API addons (.node).
+options=('!strip' '!debug')
+source=("https://registry.npmjs.org/${_pkgname}/-/${pkgname}-${pkgver}.tgz")
+noextract=("${pkgname}-${pkgver}.tgz")
+sha256sums=('7ca2bb7e694a01565705215dbc473837dd879780d4d78899f2d61f5e59045465')
+
+package() {
+  # --ignore-scripts skips upstream's postinstall PATH takeover hook, which
+  # inspects the build host's PATH and tries to rename ~/.local/bin/kimi.
+  npm install -g \
+    --cache "${srcdir}/npm-cache" \
+    --prefix "${pkgdir}/usr" \
+    --ignore-scripts \
+    --no-audit \
+    --no-fund \
+    "${srcdir}/${pkgname}-${pkgver}.tgz"
+
+  # Drop prebuilt native addons for non-target OSes/architectures
+  rm -rf \
+    "${pkgdir}/usr/lib/node_modules/${_pkgname}/native/darwin" \
+    "${pkgdir}/usr/lib/node_modules/${_pkgname}/native/win32" \
+    "${pkgdir}/usr/lib/node_modules/${_pkgname}/native/linux/prebuilds/linux-arm64"
+
+  # Strip npm internal underscore metadata ($srcdir/$pkgdir references)
+  local _pkgjson
+  while IFS= read -r -d '' _pkgjson; do
+    jq 'with_entries(select(.key | startswith("_") | not))' "${_pkgjson}" > "${_pkgjson}.tmp"
+    mv "${_pkgjson}.tmp" "${_pkgjson}"
+  done < <(find "${pkgdir}/usr/lib/node_modules" -name package.json -print0)
+
+  install -Dm644 \
+    "${pkgdir}/usr/lib/node_modules/${_pkgname}/LICENSE" \
+    "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+
+  # npm extracts tarballs with world-writable permissions and build-user ownership
+  # https://github.com/npm/cli/issues/1103 / https://bugs.archlinux.org/task/63396
+  chmod -R u=rwX,go=rX "${pkgdir}/usr"
+  chown -R root:root "${pkgdir}"
+
+  # Smoke-check the packaged CLI entrypoint
+  [[ "$(HOME="${srcdir}/check-home" "${pkgdir}/usr/bin/kimi" --version)" == "${pkgver}" ]]
+}
