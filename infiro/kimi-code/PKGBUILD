@@ -2,8 +2,8 @@
 
 pkgname=kimi-code
 _pkgname=@moonshot-ai/kimi-code
-pkgver=2.11.1
-pkgrel=2
+pkgver=2.12.0
+pkgrel=1
 pkgdesc='Moonshot AI coding agent that runs in your terminal'
 arch=('x86_64')
 url='https://github.com/MoonshotAI/kimi-code'
@@ -37,7 +37,7 @@ conflicts=(
 options=('!strip' '!debug')
 source=("https://registry.npmjs.org/${_pkgname}/-/${pkgname}-${pkgver}.tgz")
 noextract=("${pkgname}-${pkgver}.tgz")
-sha256sums=('7ca2bb7e694a01565705215dbc473837dd879780d4d78899f2d61f5e59045465')
+sha256sums=('fbe99ca4097f0559e803e1b8d8a2ce302a4d2a221285e804f26e3d9bc988ffb7')
 
 package() {
   # --ignore-scripts skips upstream's postinstall PATH takeover hook, which
