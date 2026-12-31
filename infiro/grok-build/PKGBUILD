@@ -74,8 +74,11 @@ package() {
 
   # The runtime unpacks into the invoking user's ~/.grok. Copy only the
   # license notices it embeds; do not ship the unpacked runtime.
+  # 2.0.30 dropped local-admission; unknown words are treated as a prompt
+  # and then fail the unsigned-in check. The official installer unpacks
+  # with agent-host unpack, which still works without login.
   HOME="${srcdir}/home" GROK_DISABLE_AUTOUPDATER=1 \
-    "$installed" local-admission unpack >/dev/null
+    "$installed" agent-host unpack >/dev/null
 
   local runtime licensedir rel count=0
   runtime=$(find "${srcdir}/home/.grok/runtime" -mindepth 1 -maxdepth 1 -type d -print -quit)
