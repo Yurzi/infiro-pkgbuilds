@@ -48,9 +48,10 @@ build() {
 check() {
   cd "${pkgname}-${pkgver}"
   export GOPATH="${srcdir}/gopath"
-  # Skip TestAFTRResolverRetries: assumes `localhost` resolves to an IPv6 AAAA
-  # record (::1), which fails in offline build environments without ::1 in /etc/hosts.
-  go test -v -skip '^TestAFTRResolverRetries$' ./...
+  # Skip two host-network-dependent unit tests:
+  # - TestAFTRResolverRetries: assumes `localhost` resolves to an IPv6 AAAA record (::1).
+  # - TestRAClientKeepsPrefixesOverALinkDown: queries real kernel IPv6 routes on ifindex 2.
+  go test -v -skip '^(TestAFTRResolverRetries|TestRAClientKeepsPrefixesOverALinkDown)$' ./...
 }
 
 package() {
