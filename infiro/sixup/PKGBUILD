@@ -2,7 +2,7 @@
 
 pkgname=sixup
 pkgver=1.0.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Automatic all-in-one IPv6 router daemon for Linux'
 arch=('x86_64' 'aarch64')
 url='https://github.com/lqs/sixup'
