@@ -2,7 +2,7 @@
 
 pkgname=sixup
 pkgver=1.0.0
-pkgrel=2
+pkgrel=3
 pkgdesc='Automatic all-in-one IPv6 router daemon for Linux'
 arch=('x86_64' 'aarch64')
 url='https://github.com/lqs/sixup'
@@ -18,15 +18,19 @@ source=(
   'sixup.sysusers'
   'sixup.tmpfiles'
   'sixup.conf'
+  '01-fix-outgoing-ndp-capture.patch'
 )
 sha256sums=('8c1ba2621c07f55ad1ac702e24929bca00c5005f015fdde1512fb6dde0c396b7'
             '3df930bf45352d11dbf7301d0bdc31d0866acbc4b5e7674a0cab97a235b2e736'
             '2f4967ef023a9ae0815d84a6acc987d75cc0e95f25be69ca07ac78761848a3ea'
             '3c89fc4df8642044de7d790608622f08184b2af2157ad315ad3347a95824df07'
-            'd2c49034bb7f97e113631c29e521a63ad228139b604f0142a0b5a268f38ebaf4')
+            'd2c49034bb7f97e113631c29e521a63ad228139b604f0142a0b5a268f38ebaf4'
+            '66d59b35c05f85d04cb01ffe6b2d25e97b1b21944c0cb0cd325f7d009a0196ba')
 
 prepare() {
   cd "${pkgname}-${pkgver}"
+  patch -Np1 -i "${srcdir}/01-fix-outgoing-ndp-capture.patch"
+
   export GOPATH="${srcdir}/gopath"
   go mod download -modcacherw
 }
