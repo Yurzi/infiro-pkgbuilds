@@ -5,6 +5,12 @@
 # so use the same upstream-supported path mode for the system installation.
 export APPIMAGE=/opt/akagi/akagi
 
+# Keep compositing enabled and use CPU rendering for Skia to prevent WebKitGTK
+# from dropping the transparent overlay's background on partial repaints.
+export WEBKIT_DISABLE_DMABUF_RENDERER="${WEBKIT_DISABLE_DMABUF_RENDERER:-0}"
+export WEBKIT_DISABLE_COMPOSITING_MODE="${WEBKIT_DISABLE_COMPOSITING_MODE:-0}"
+export WEBKIT_SKIA_ENABLE_CPU_RENDERING="${WEBKIT_SKIA_ENABLE_CPU_RENDERING:-1}"
+
 # The upstream binary requires both `uv` and a discoverable `python3`, even
 # though uv can install and manage Python itself.  When the optional uv package
 # is present, make its managed Python 3.12 available to Akagi without requiring
