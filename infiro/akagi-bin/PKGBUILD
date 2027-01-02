@@ -2,7 +2,7 @@
 
 pkgname=akagi-bin
 pkgver=3.10.0
-pkgrel=2
+pkgrel=3
 pkgdesc="Real-time mahjong AI assistant for Mahjong Soul, Tenhou, Riichi City, and more"
 arch=('x86_64')
 url="https://github.com/shinkuan/Akagi"
