@@ -1,8 +1,8 @@
 # Maintainer: Yurzi <yurzi@foxmail.com>
 
 pkgname=akagi-bin
-pkgver=3.10.0
-pkgrel=3
+pkgver=3.11.0
+pkgrel=1
 pkgdesc="Real-time mahjong AI assistant for Mahjong Soul, Tenhou, Riichi City, and more"
 arch=('x86_64')
 url="https://github.com/shinkuan/Akagi"
@@ -36,7 +36,7 @@ source=(
   'README'
 )
 noextract=("${_archive}")
-sha256sums=('2f9f627941e0feacca77f6fe28a747125b855bf3907e26ab03e122a53a699078'
+sha256sums=('0b342fa874f6d66fc9b0a03e8386dec86d40396c6812c0517f32cc2bdec0b5c3'
             '47b91e7be9c117e7ee2de2ce0de4891be7c5df43154516a9cd155cc620d016ba'
             'be53a7f425d9101c0e6b68dd0bc82c600fb064497d69adfb3bbeb191a8a7442b'
             '2ff797e2be40022c21954d378da89fcf5fb5e5a2202c11da8fa6ee64c7a2b65c'
